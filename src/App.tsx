@@ -257,7 +257,7 @@ function HeroScene() {
 
   useEffect(() => {
     const el = wrapRef.current; if (!el) return;
-    const ro = new ResizeObserver(([e]) => setScale(Math.min(1, e.contentRect.width / 600)));
+    const ro = new ResizeObserver(([e]) => setScale(Math.min(1, e.contentRect.width / 540)));
     ro.observe(el); return () => ro.disconnect();
   }, []);
 
@@ -320,9 +320,9 @@ function HeroScene() {
             <Magnetic onClick={() => scrollTo("download")}><Download size={18} /> Download App</Magnetic>
             <Magnetic dark onClick={() => scrollTo("showcase")}>Watch it in 3D <ArrowRight size={18} /></Magnetic>
           </div>
-          <dl className="hero-in mx-auto mt-12 grid max-w-md grid-cols-3 divide-x divide-orange-200/70 text-left lg:mx-0" style={{ animationDelay: "1.35s" }}>
+          <dl className="hero-in mx-auto mt-12 grid max-w-md grid-cols-3 divide-x divide-orange-200/70 lg:mx-0" style={{ animationDelay: "1.35s" }}>
             {[[7, "", "App screens"], [24, "/7", "Gentle reminders"], [1, "", "Calm daily home"]].map(([num, s, label], i) => (
-              <div key={label as string} className={i === 0 ? "pr-4" : "px-4"}>
+              <div key={label as string} className="px-2 text-center sm:px-4 lg:text-left lg:first:pl-0">
                 <dt className="sr-only">{label}</dt>
                 <dd className="font-display text-3xl font-extrabold text-[#e65c00]"><CountUp to={num as number} suffix={s as string} /></dd>
                 <dd className="mt-1 text-[13px] font-bold text-stone-500">{label}</dd>
@@ -356,19 +356,19 @@ function HeroScene() {
                   </div>
 
                   {/* glass cards, each at its own depth */}
-                  <HsCard className="left-[6px] top-[56px]" z={150} delay={1300}>
+                  <HsCard className="left-[30px] top-[56px] sm:left-[6px]" z={150} delay={1300}>
                     <svg width="42" height="42" viewBox="0 0 40 40" aria-hidden><circle cx="20" cy="20" r="16" fill="none" stroke="#ffe3cc" strokeWidth="5" /><circle className="hs-ring-fill" cx="20" cy="20" r="16" fill="none" stroke="#ff6a00" strokeWidth="5" strokeLinecap="round" strokeDasharray="100.5" transform="rotate(-90 20 20)" /></svg>
                     <span className="text-[13px] leading-tight"><b className="block">Today's progress</b><span className="text-stone-500">68% complete</span></span>
                   </HsCard>
-                  <HsCard className="right-[-4px] top-[120px]" z={190} delay={1500}>
+                  <HsCard className="right-[54px] top-[120px] sm:right-[8px]" z={190} delay={1500}>
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-amber-50 text-[#e65c00]"><Flame size={20} className="hs-flame" /></span>
                     <span className="text-[13px] leading-tight"><b className="block whitespace-nowrap"><CountUp to={12} />-day streak</b><span className="whitespace-nowrap text-stone-500">Morning walk</span></span>
                   </HsCard>
-                  <HsCard className="left-[0px] top-[470px]" z={210} delay={1700}>
+                  <HsCard className="left-[26px] top-[470px] sm:left-[0px]" z={210} delay={1700}>
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-amber-50 text-[#e65c00]"><Bell size={20} className="hs-bell" /></span>
                     <span className="text-[13px] leading-tight"><b className="block whitespace-nowrap">Design review</b><span className="whitespace-nowrap text-stone-500">Reminder · 11:00</span></span>
                   </HsCard>
-                  <HsCard className="right-[10px] top-[500px]" z={130} delay={1900}>
+                  <HsCard className="right-[46px] top-[500px] sm:right-[16px]" z={130} delay={1900}>
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-amber-50 text-[#e65c00]"><Target size={20} /></span>
                     <span className="text-[13px] leading-tight"><b className="block whitespace-nowrap">Run a 10K</b><span className="mt-1 block h-1.5 w-28 overflow-hidden rounded-full bg-orange-100"><span className="hs-bar block h-full rounded-full bg-gradient-to-r from-[#ff6a00] to-[#ffb25e]" /></span></span>
                   </HsCard>
@@ -397,8 +397,19 @@ function HeroScene() {
   );
 }
 
+function useViewport() {
+  const [v, setV] = useState({ w: typeof window === "undefined" ? 1200 : window.innerWidth, h: typeof window === "undefined" ? 800 : window.innerHeight });
+  useEffect(() => {
+    const on = () => setV({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener("resize", on); window.addEventListener("orientationchange", on);
+    return () => { window.removeEventListener("resize", on); window.removeEventListener("orientationchange", on); };
+  }, []);
+  return v;
+}
+
 export default function App() {
   const [menu, setMenu] = useState(false);
+  const vp = useViewport();
   const [progress, setProgress] = useState(0);
   const [mouse, setMouse] = useState({ x: -400, y: -400 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -577,14 +588,14 @@ export default function App() {
             <div aria-hidden className="blob absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-orange-200/50 blur-3xl" />
             <div aria-hidden className="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(circle_at_70%_45%,rgba(255,138,42,.28),transparent_60%)]" />
             <Particles />
-            <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-4 py-8 sm:px-6 lg:grid-cols-2">
+            <div className="relative mx-auto grid w-full max-w-7xl items-center gap-3 px-4 pb-4 pt-[72px] sm:px-6 lg:grid-cols-2 lg:gap-6 lg:py-8">
               <div className="order-2 text-center lg:order-1 lg:text-left">
                 <p className="font-display text-[13px] font-bold uppercase tracking-[.22em] text-[#e65c00]">
                   {String(storyIndex + 1).padStart(2, "0")} / {String(SCREENS.length).padStart(2, "0")} · {SCREENS[storyIndex].name}
                 </p>
                 <div key={storyIndex} className="headline-in">
                   <h2 className="mt-3 text-[clamp(1.9rem,5vw,3.6rem)] font-extrabold leading-[1.08] tracking-tight">{SCREENS[storyIndex].headline}</h2>
-                  <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--muted)] sm:text-lg lg:mx-0">{SCREENS[storyIndex].desc}</p>
+                  <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--muted)] sm:text-lg lg:mx-0 [@media(max-height:700px)]:hidden lg:[@media(max-height:700px)]:block">{SCREENS[storyIndex].desc}</p>
                 </div>
                 <div className="mx-auto mt-7 max-w-md lg:mx-0">
                   <div className="h-2 overflow-hidden rounded-full bg-orange-100" role="progressbar" aria-valuenow={Math.round(storyP * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Story progress">
@@ -599,12 +610,12 @@ export default function App() {
                       </button>
                     ))}
                   </div>
-                  <p className="mt-4 text-[13px] font-bold text-stone-400">Keep scrolling — the phone turns with the story ↓</p>
+                  <p className="mt-4 hidden text-[13px] font-bold text-stone-400 lg:block">Keep scrolling — the phone turns with the story ↓</p>
                 </div>
               </div>
               <div className="relative order-1 lg:order-2">
                 <div style={{ transform: `scale(${0.92 + Math.sin(storyP * Math.PI) * 0.1}) translateY(${Math.sin(storyP * Math.PI * 2) * -10}px)`, transition: "transform .2s linear" }}>
-                  <Phone3D screen={SCREENS[storyIndex]} rotateY={-24 + storyP * 48} rotateX={7 - storyP * 9} width={272} float={false} />
+                  <Phone3D screen={SCREENS[storyIndex]} rotateY={-24 + storyP * 48} rotateX={7 - storyP * 9} width={vp.w < 1024 ? Math.max(150, Math.min(250, Math.floor((vp.h - 450) / 1.94))) : 272} float={false} />
                 </div>
                 <div className="absolute -bottom-4 right-2 hidden sm:block" style={{ transform: `translateY(${storyP * -46}px) rotate(${storyP * 8 - 4}deg)` }}>
                   <Character tilt={{ x: storyP - .5, y: 0 }} className="w-24" />
