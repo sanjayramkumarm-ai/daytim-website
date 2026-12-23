@@ -164,13 +164,13 @@ function PhoneScreen({ screen }: { screen: Screen }) {
           <div key={a} className={`row-in flex items-center gap-3 p-3.5 shadow-sm ring-1 ring-orange-50 ${screen.kind === "ai" ? (i % 2 ? "ml-6 rounded-3xl rounded-br-md bg-gradient-to-r from-[#ff6a00] to-[#ff9a3d] text-white" : "mr-6 rounded-3xl rounded-bl-md bg-white") : "rounded-3xl bg-white"}`} style={{ animationDelay: `${150 + i * 130}ms` }}>
             {screen.kind === "tasks" && <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${i === 0 ? "bg-[#ff6a00] text-white" : "ring-2 ring-orange-200 text-transparent"}`}><Check size={13} strokeWidth={3.5} /></span>}
             {screen.kind === "events" && <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-orange-100 font-display text-[12px] font-extrabold text-[#e65c00]">{tag}</span>}
-            {screen.kind !== "tasks" && screen.kind !== "events" && screen.kind !== "ai" && <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-100 to-amber-50 text-[#e65c00]"><screen.icon size={17} /></span>}
+            {screen.kind !== "tasks" && screen.kind !== "events" && screen.kind !== "ai" && <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-100 to-white text-[#e65c00]"><screen.icon size={17} /></span>}
             <span className="min-w-0 flex-1">
               <b className={`block truncate text-[14px] ${screen.kind === "tasks" && i === 0 ? "text-stone-400 line-through" : ""}`}>{a}</b>
               <span className={`block truncate text-[12px] ${screen.kind === "ai" && i % 2 ? "text-orange-50" : "text-stone-500"}`}>{b}</span>
               {screen.kind === "goals" && <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-orange-100"><span className="block h-full rounded-full bg-gradient-to-r from-[#ff6a00] to-[#ffb25e] transition-all duration-1000" style={{ width: tag.endsWith("%") ? tag : "40%" }} /></span>}
             </span>
-            {screen.kind !== "events" && screen.kind !== "ai" && <span className="shrink-0 rounded-full bg-orange-50 px-2 py-1 text-[11px] font-extrabold text-[#e65c00]">{tag}</span>}
+            {screen.kind !== "events" && screen.kind !== "ai" && <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[11px] font-extrabold text-[#e65c00]">{tag}</span>}
           </div>
         ))}
       </div>
@@ -198,7 +198,7 @@ function Phone3D({ screen, rotateY = -14, rotateX = 4, width = 300, float = true
           <div aria-hidden className="absolute right-[-9px] top-48 h-10 w-[4px] rounded-full bg-stone-400" />
           {/* body */}
           <div className="relative rounded-[3rem] bg-gradient-to-br from-stone-700 via-[var(--charcoal)] to-black p-[10px] shadow-[0_60px_90px_-35px_rgba(120,55,0,.55)] ring-1 ring-white/30">
-            <div className="relative overflow-hidden rounded-[2.55rem] bg-gradient-to-b from-[#fff4e8] via-[#fffaf4] to-white" style={{ height: width * 1.94, maxHeight: "72dvh" }}>
+            <div className="relative overflow-hidden rounded-[2.55rem] bg-gradient-to-b from-[#fff4e8] via-[#ffffff] to-white" style={{ height: width * 1.94, maxHeight: "72dvh" }}>
               <div aria-hidden className="absolute left-1/2 top-2.5 z-20 h-[22px] w-24 -translate-x-1/2 rounded-full bg-black" />
               <PhoneScreen screen={screen} />
               {/* glass reflection */}
@@ -361,15 +361,15 @@ function HeroScene() {
                     <span className="text-[13px] leading-tight"><b className="block">Today's progress</b><span className="text-stone-500">68% complete</span></span>
                   </HsCard>
                   <HsCard className="right-[54px] top-[120px] sm:right-[8px]" z={190} delay={1500}>
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-amber-50 text-[#e65c00]"><Flame size={20} className="hs-flame" /></span>
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-white text-[#e65c00]"><Flame size={20} className="hs-flame" /></span>
                     <span className="text-[13px] leading-tight"><b className="block whitespace-nowrap"><CountUp to={12} />-day streak</b><span className="whitespace-nowrap text-stone-500">Morning walk</span></span>
                   </HsCard>
                   <HsCard className="left-[26px] top-[470px] sm:left-[0px]" z={210} delay={1700}>
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-amber-50 text-[#e65c00]"><Bell size={20} className="hs-bell" /></span>
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-white text-[#e65c00]"><Bell size={20} className="hs-bell" /></span>
                     <span className="text-[13px] leading-tight"><b className="block whitespace-nowrap">Design review</b><span className="whitespace-nowrap text-stone-500">Reminder · 11:00</span></span>
                   </HsCard>
                   <HsCard className="right-[46px] top-[500px] sm:right-[16px]" z={130} delay={1900}>
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-amber-50 text-[#e65c00]"><Target size={20} /></span>
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-100 to-white text-[#e65c00]"><Target size={20} /></span>
                     <span className="text-[13px] leading-tight"><b className="block whitespace-nowrap">Run a 10K</b><span className="mt-1 block h-1.5 w-28 overflow-hidden rounded-full bg-orange-100"><span className="hs-bar block h-full rounded-full bg-gradient-to-r from-[#ff6a00] to-[#ffb25e]" /></span></span>
                   </HsCard>
                 </div>
@@ -563,7 +563,7 @@ export default function App() {
             <button onClick={() => scrollTo("download")} className="btn-primary shine hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#ff6a00] to-[#ff9a3d] px-5 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 sm:inline-flex">
               <Download size={16} /> Download
             </button>
-            <button onClick={() => setMenu(!menu)} aria-label="Toggle menu" aria-expanded={menu} className="grid h-11 w-11 place-items-center rounded-full bg-orange-50 text-stone-800 lg:hidden">
+            <button onClick={() => setMenu(!menu)} aria-label="Toggle menu" aria-expanded={menu} className="grid h-11 w-11 place-items-center rounded-full bg-white text-stone-800 lg:hidden">
               {menu ? <X /> : <Menu />}
             </button>
           </div>
@@ -571,7 +571,7 @@ export default function App() {
         <div className={`overflow-hidden transition-all duration-500 lg:hidden ${menu ? "max-h-[26rem]" : "max-h-0"}`}>
           <nav className="space-y-1 px-4 pb-5" aria-label="Mobile">
             {nav.map(([label, id]) => (
-              <button key={id} onClick={() => { setMenu(false); scrollTo(id); }} className="flex w-full items-center justify-between rounded-2xl bg-orange-50/70 px-4 py-3.5 text-left font-extrabold">{label}<ArrowUpRight size={17} className="text-[#ff6a00]" /></button>
+              <button key={id} onClick={() => { setMenu(false); scrollTo(id); }} className="flex w-full items-center justify-between rounded-2xl bg-white/70 px-4 py-3.5 text-left font-extrabold">{label}<ArrowUpRight size={17} className="text-[#ff6a00]" /></button>
             ))}
             <button onClick={() => { setMenu(false); scrollTo("download"); }} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ff6a00] to-[#ff9a3d] px-4 py-3.5 font-extrabold text-white"><Download size={17} /> Download App</button>
           </nav>
@@ -678,7 +678,7 @@ export default function App() {
             </Reveal>
             <Reveal variant="reveal-r">
               <Tilt>
-                <div className="rounded-[2.4rem] bg-gradient-to-br from-orange-100 to-amber-50 p-5 sm:p-7">
+                <div className="rounded-[2.4rem] bg-gradient-to-br from-orange-100 to-white p-5 sm:p-7">
                   <p className="font-display text-[12px] font-bold uppercase tracking-[.2em] text-[#e65c00]">To do</p>
                   <div className="mt-3 min-h-[3.5rem] space-y-3">
                     {tasks.filter(t => !t.done).map(t => (
@@ -744,7 +744,7 @@ export default function App() {
                       {Array.from({ length: 21 }, (_, i) => (
                         <button key={i} aria-label={`Day ${i + 1}${i < calLit ? ", done" : ""}`} aria-pressed={i < calLit}
                           onClick={() => setCalLit(i < calLit ? i : i + 1)}
-                          className={`grid aspect-square place-items-center rounded-2xl font-display text-sm font-extrabold transition-all duration-500 ${i < calLit ? "bg-gradient-to-br from-[#ff8a2a] to-[#ff6a00] text-white shadow-md shadow-orange-200 scale-105" : "bg-orange-50 text-stone-400 hover:bg-orange-100"}`}>
+                          className={`grid aspect-square place-items-center rounded-2xl font-display text-sm font-extrabold transition-all duration-500 ${i < calLit ? "bg-gradient-to-br from-[#ff8a2a] to-[#ff6a00] text-white shadow-md shadow-orange-200 scale-105" : "bg-white text-stone-400 hover:bg-orange-100"}`}>
                           {i < calLit ? <Check size={16} strokeWidth={3.5} /> : i + 1}
                         </button>
                       ))}
@@ -769,7 +769,7 @@ export default function App() {
                 <input type="range" min={0} max={100} value={goal} onChange={e => setGoal(+e.target.value)} aria-label="Goal progress" className="w-full" />
                 <div className="mt-4 flex flex-wrap gap-3">
                   <button onClick={() => setGoal(g => Math.min(100, g + 10))} className="btn-primary rounded-full bg-gradient-to-r from-[#ff6a00] to-[#ff9a3d] px-6 py-3 font-extrabold text-white">{goal >= 100 ? "Goal achieved! 🎉" : "Log today's run (+10%)"}</button>
-                  {goal >= 100 && <button onClick={() => setGoal(0)} className="rounded-full bg-orange-50 px-6 py-3 font-extrabold text-[#e65c00]">Start a new goal</button>}
+                  {goal >= 100 && <button onClick={() => setGoal(0)} className="rounded-full bg-white px-6 py-3 font-extrabold text-[#e65c00]">Start a new goal</button>}
                 </div>
               </div>
             </Reveal>
@@ -1030,7 +1030,7 @@ export default function App() {
             <div className="pop-in w-full max-w-lg rounded-[2rem] bg-white p-8 shadow-2xl">
               <div className="flex items-start justify-between gap-4">
                 <h2 className="text-2xl font-extrabold">{legal}</h2>
-                <button onClick={() => setLegal(null)} aria-label="Close" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange-50"><X size={19} /></button>
+                <button onClick={() => setLegal(null)} aria-label="Close" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white"><X size={19} /></button>
               </div>
               <p className="mt-4 leading-relaxed text-[var(--muted)]">The official DAYTIM {legal.toLowerCase()} will be published here before the app launches on Google Play. This placeholder is shown so no unfinished legal text is presented as final.</p>
               <button onClick={() => setLegal(null)} className="btn-primary mt-6 w-full rounded-full bg-gradient-to-r from-[#ff6a00] to-[#ff9a3d] py-3.5 font-extrabold text-white">Got it</button>

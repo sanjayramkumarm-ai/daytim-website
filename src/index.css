@@ -4,7 +4,7 @@
 @tailwind utilities;
 :root{
   --safe-area-inset-top:env(safe-area-inset-top,0px);
-  --orange:#ff6a00; --orange2:#ff9a3d; --orange-soft:#fff1e6; --cream:#fffaf4; --surface:#ffffff;
+  --orange:#ff6a00; --orange2:#ff9a3d; --orange-soft:#fff1e6; --cream:#ffffff; --surface:#ffffff;
   --ink:#1c1917; --muted:#6b6259; --line:#f0e2d4; --charcoal:#211d1a;
 }
 html{scroll-behavior:smooth}
@@ -104,3 +104,6 @@ input[type=range]{accent-color:var(--orange)}
 /* ===== Lora everywhere (apply-font) ===== */
 html,body,button,input,textarea,select{font-family:'Lora', Georgia, 'Times New Roman', serif}
 h1,h2,h3,h4,h5,h6,.font-display,.font-sans{font-family:'Lora', Georgia, 'Times New Roman', serif}
+
+/* WHITE THEME */
+html, body, #root { background: #ffffff !important; }
