@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 const APP = "https://github.com/sanjayramkumarm-ai/daytim";
 const ISSUES = "https://github.com/sanjayramkumarm-ai/daytim-website/issues/new";
 
-const CSS = `
+export const CSS = `
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .lede{font-size:1.15rem;color:#5d656f;max-width:520px}
 .rows>div{padding:22px 0;border-top:1px solid #d3d7dd}

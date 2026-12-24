@@ -10,3 +10,8 @@ dist
 *.old
 *.v2
 *.v3
+
+*.bak*
+*.old
+*.v2
+*.v3

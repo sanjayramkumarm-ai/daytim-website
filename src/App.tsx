@@ -1,4 +1,5 @@
-import { About, Download, Contact } from "./Closing";
+import { Contact } from "./Closing";
+import { About, Download } from "./Launch";
 import DayStory, { CorePanel } from "./Story";
 import TimeCore from "./TimeCore";
 import HeroStage from "./HeroStage";
