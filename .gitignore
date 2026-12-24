@@ -5,3 +5,8 @@ dist
 *.bak
 
 *.bak*
+
+*.bak*
+*.old
+*.v2
+*.v3
