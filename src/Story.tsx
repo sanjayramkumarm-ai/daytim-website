@@ -32,8 +32,8 @@ const CSS = `
 .core-panel ul{margin:14px 0 0 18px;color:#5d656f}
 @media(max-width:900px){.core-panel ul{display:none}}
 .day-intro{max-width:560px;color:#aeb3bb}
-.deck{position:relative;height:440px;margin-top:40px;perspective:1400px;transform-style:preserve-3d}
-.moment{position:absolute;left:50%;top:0;width:min(320px,76vw);height:420px;padding:28px;border-radius:28px;border:1px solid #ffffff26;background:linear-gradient(160deg,#3a4049,#23272d);color:#eef0f3;text-align:left;font:inherit;cursor:pointer;box-shadow:0 30px 60px #0007;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;display:flex;flex-direction:column;gap:12px}
+.deck{position:relative;height:340px;margin-top:40px;perspective:1400px;transform-style:preserve-3d}
+.moment{position:absolute;left:50%;top:0;width:min(320px,76vw);height:320px;padding:28px;border-radius:28px;border:1px solid #ffffff26;background:linear-gradient(160deg,#3a4049,#23272d);color:#eef0f3;text-align:left;font:inherit;cursor:pointer;box-shadow:0 30px 60px #0007;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;display:flex;flex-direction:column;gap:12px}
 .moment time{font-size:2.4rem;font-weight:800;color:#d8c39a}
 .moment strong{font-size:1.35rem}
 .moment span{color:#c3c8cf}
@@ -44,7 +44,7 @@ const CSS = `
 #showcase{overflow:hidden}
 `;
 
-export default function DayStory({ shots }: { shots: string[] }) {
+export default function DayStory(_: { shots: string[] }) {
   const [at, setAt] = useState(0);
   return (
     <>
@@ -60,7 +60,6 @@ export default function DayStory({ shots }: { shots: string[] }) {
               <time>{time}</time>
               <strong>{title}</strong>
               <span>{text}</span>
-              {shots[i] && <img src={shots[i]} alt="DAYTIM app screen" />}
             </button>
           );
         })}
