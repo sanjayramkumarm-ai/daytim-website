@@ -1,3 +1,4 @@
+import FeatureIcon from "./FeatureIcon";
 import { Contact } from "./Closing";
 import { About, Download } from "./Launch";
 import DayStory, { CorePanel } from "./Story";
@@ -196,7 +197,7 @@ export default function App() {
           <h2>Everything in one place.</h2>
           <div className="grid">
             {[...PARTS, ...MORE].map(([a, b]) => (
-              <div className="glass" key={a} onPointerMove={tilt} onPointerLeave={flat}><div className="orb" /><h3>{a}</h3><p>{b}</p></div>
+              <div className="glass" key={a} onPointerMove={tilt} onPointerLeave={flat}><FeatureIcon name={a} /><h3>{a}</h3><p>{b}</p></div>
             ))}
           </div>
         </section>
