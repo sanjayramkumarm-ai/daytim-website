@@ -1,0 +1,10 @@
+#root .hs-tilt { aspect-ratio: 763 / 1599; }
+#root .hs-phone {
+  padding: 0;
+  border-radius: 24px;
+  background: none;
+  box-shadow: 0 0 0 7px #2b3038, 0 0 0 9px #aab0b8, -28px 40px 60px rgba(42,48,64,.3);
+}
+#root .hs-screen { border-radius: 22px; background: #faf5ef; }
+#root .hs-screen img { object-fit: contain; image-rendering: auto; }
+#root .hs-screen::after { opacity: .35; }

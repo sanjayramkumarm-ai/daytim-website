@@ -4,3 +4,5 @@ createRoot(document.getElementById("root")!).render(<App />);
 import "./glass";
 
 import "./mobile.css";
+
+import "./phone.css";
