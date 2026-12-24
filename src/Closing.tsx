@@ -81,7 +81,7 @@ export function Contact({ email }: { email: string }) {
         <p className="lede">Found a bug, missing a feature or just have an idea? Every note helps shape what DAYTIM does next.</p>
         <div className="faq">
           <details><summary>What is DAYTIM?</summary><p>A calendar and productivity app for tasks, events, habits and reminders.</p></details>
-          <details><summary>Is it on Android?</summary><p>It is being built for Android. A public download is not available yet.</p></details>
+          <details><summary>Is it on Android?</summary><p>Yes. You can download the APK for Android from this website.</p></details>
           <details><summary>How do reminders work?</summary><p>You can get a message or a call-style alert when something is due.</p></details>
         </div>
       </div>
