@@ -1,3 +1,4 @@
+import { About, Download, Contact } from "./Closing";
 import DayStory, { CorePanel } from "./Story";
 import TimeCore from "./TimeCore";
 import HeroStage from "./HeroStage";
@@ -222,25 +223,11 @@ export default function App() {
           </div>
         </section>
 
-        <section id="about" className="solid">
-          <h2>More Than a Calendar.</h2>
-          <p style={{ maxWidth: 520 }}>DAYTIM brings everyday planning, tasks, events and productivity into one organized experience.</p>
-        </section>
+        <section id="about" className="solid"><About /></section>
 
-        <section id="download" className="dark">
-          <h2>Your Time. Your Way.</h2>
-          <p>Bring your days, tasks and plans together with DAYTIM.</p>
-          <div className="row">{APK_URL ? <a className="btn ghost" style={{ color: "#fff" }} href={APK_URL}>Download Android APK</a> : <p>The Android download is coming soon.</p>}</div>
-        </section>
+        <section id="download" className="dark"><Download apk={APK_URL} /></section>
 
-        <section id="contact" className="solid">
-          <h2>Contact and support</h2>
-          <p>Send feedback or ask for help.</p>
-          <div className="row">
-            {EMAIL && <a className="btn" href={"mailto:" + EMAIL}>Email us</a>}
-            <a className="btn ghost" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
-          </div>
-        </section>
+        <section id="contact" className="solid"><Contact email={EMAIL} /></section>
       </main>
 
       <footer>
