@@ -1,3 +1,4 @@
+import DayStory, { CorePanel } from "./Story";
 import TimeCore from "./TimeCore";
 import HeroStage from "./HeroStage";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -119,7 +120,7 @@ export default function App() {
   const [live, setLive] = useState(true);
   const [solidNav, setSolidNav] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [shot, setShot] = useState(0);
+  
   const [small, setSmall] = useState(() => window.innerWidth <= 900);
   const still = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
@@ -140,11 +141,7 @@ export default function App() {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, []);
 
-  useEffect(() => {
-    if (SHOTS.length < 2) return;
-    const id = setInterval(() => setShot((s) => (s + 1) % SHOTS.length), 3000);
-    return () => clearInterval(id);
-  }, []);
+  
 
   return (
     <>
@@ -189,7 +186,7 @@ export default function App() {
         <section id="explore" ref={core} className="core">
           <div className="pin">
             <h2>Discover the Power<br />of Your Time.</h2>
-            <div className="glass"><h3>{PARTS[part][0]}</h3><p>{PARTS[part][1]}</p></div>
+            <CorePanel part={part} />
           </div>
         </section>
 
@@ -202,14 +199,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="showcase" className="dark">
-          <h2>DAYTIM in your hand.</h2>
-          <div className="stage">
-            <div className="phone" onPointerMove={tilt} onPointerLeave={flat}>
-              {SHOTS.length ? <img src={SHOTS[shot]} alt="DAYTIM app screen" /> : <p>App screenshots<br />coming soon</p>}
-            </div>
-          </div>
-        </section>
+        <section id="showcase" className="dark"><DayStory shots={SHOTS} /></section>
 
         <section id="ai" className="solid">
           <h2>Your Smarter Daily Companion.</h2>
