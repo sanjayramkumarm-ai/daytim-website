@@ -1,0 +1,25 @@
+@media (max-width: 900px) {
+  #home { justify-content: flex-start; padding: 52svh 20px 40px; }
+  #home p { font-size: .92rem; line-height: 1.5; }
+  #home h1 { font-size: clamp(2rem, 10vw, 3.4rem); margin: 6px 0 10px; }
+  #home .row { margin-top: 16px; gap: 10px; justify-content: center; }
+  #home .btn { padding: 11px 18px; font-size: .9rem; }
+
+  #home > .hs { order: 5; margin-top: 28px; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #home .hs-card { padding: 10px; gap: 8px; }
+  #home .hs-tilt { order: 3; height: 440px; margin: 20px 0 0; }
+  #home .hs-tilt:not(:has(img)) { display: none; }
+
+  #root section:not(.core):not(.hero) { padding: 72px 20px; }
+  #root .core { padding-left: 20px; padding-right: 20px; }
+  #root h2 { font-size: 2rem; line-height: 1.2; letter-spacing: -.02em; }
+  #root .pin { padding-bottom: 24px; }
+  #root .pin .core-panel { padding: 18px 20px; }
+
+  #features .grid .glass { min-height: 0; }
+  #features .ficon { width: 52px; height: 52px; margin-bottom: 12px; }
+
+  #root .panel { padding: 24px 18px; border-radius: 24px; }
+  #root .form { padding: 18px; }
+  #root .flow { margin-top: 32px; }
+}
