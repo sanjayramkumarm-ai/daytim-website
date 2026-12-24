@@ -188,7 +188,7 @@ export default function App() {
 
         <section id="explore" ref={core} className="core">
           <div className="pin">
-            <h2>Discover the Power<br />of Your Time.</h2>
+            <h2>Discover the Power<br />of Your Time.</h2><p className="core-intro">Every day has 24 hours. DAYTIM helps you see where yours go and use them well.</p>
             <CorePanel part={part} />
           </div>
         </section>

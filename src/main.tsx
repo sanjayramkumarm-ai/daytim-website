@@ -6,3 +6,5 @@ import "./glass";
 import "./mobile.css";
 
 import "./phone.css";
+
+import "./core.css";

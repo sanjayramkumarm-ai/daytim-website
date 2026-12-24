@@ -16,12 +16,20 @@ const DAY = [
   ["9:00 PM", "Look back", "See what you completed and what can wait until tomorrow."],
 ];
 
+const EXTRA = [
+  "Plan a day, a week or a month, and spot busy days early.",
+  "Break a big job into small steps and finish them one at a time.",
+  "Keep the date and time together, so nothing important slips past.",
+  "Choose a quiet message or a call-style alert that is hard to miss.",
+  "Small wins add up. See your progress and keep going.",
+];
+
 export function CorePanel({ part }: { part: number }) {
   const [title, text, points] = DETAILS[part];
   return (
     <div className="glass core-panel">
       <h3>{title}</h3>
-      <p>{text}</p>
+      <p>{text}</p><p className="extra">{EXTRA[part]}</p>
       <ul>{points.map((p) => <li key={p}>{p}</li>)}</ul>
     </div>
   );
