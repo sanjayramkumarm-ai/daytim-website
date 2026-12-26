@@ -2,12 +2,12 @@ import FeatureIcon from "./FeatureIcon";
 import { Contact } from "./Closing";
 import { About, Download } from "./Launch";
 import DayStory, { CorePanel } from "./Story";
-import TimeCore from "./TimeCore";
+
 import HeroStage from "./HeroStage";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useThree } from "@react-three/fiber";
-import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+
+
+
 
 // Add your real links here. Empty links are never shown as fake buttons.
 const APK_URL = "";
@@ -36,16 +36,7 @@ const NAV = [["Home", "home"], ["Showcase", "showcase"], ["Features", "features"
 
 
 
-function Studio() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
-    const gen = new THREE.PMREMGenerator(gl);
-    const env = gen.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = env.texture;
-    return () => { scene.environment = null; env.dispose(); gen.dispose(); };
-  }, [gl, scene]);
-  return null;
-}
+const Scene = lazy(() => import("./Scene"));
 
 function tilt(e: React.PointerEvent<HTMLElement>) {
   const b = e.currentTarget.getBoundingClientRect();
@@ -130,7 +121,7 @@ export default function App() {
   useEffect(() => {
     const on = () => {
       const r = core.current!.getBoundingClientRect();
-      const p = THREE.MathUtils.clamp(-r.top / (r.height - window.innerHeight), 0, 1);
+      const p = Math.min(Math.max(-r.top / (r.height - window.innerHeight), 0), 1);
       const i = Math.min(Math.floor(p * PARTS.length), PARTS.length - 1);
       scroll.current = { p, part: r.top < window.innerHeight / 2 ? i : -1 };
       setPart(i);
@@ -151,14 +142,7 @@ export default function App() {
       <style>{CSS}</style>
       <div className="intro">DAYTIM</div>
       <div className="gl" style={{ opacity: live ? 1 : 0 }}>
-        <Canvas camera={{ position: [0, 0, 9], fov: 40 }} dpr={[1, small ? 1.3 : 1.75]} frameloop={live ? "always" : "never"}
-          eventSource={document.getElementById("root")!} eventPrefix="client"
-          fallback={<p style={{ padding: 100 }}>3D is not available on this device.</p>}>
-          <color attach="background" args={["#f4f5f6"]} />
-          <Studio />
-          <directionalLight position={[4, 5, 5]} intensity={1.5} />
-          <TimeCore scroll={scroll} small={small} still={still} />
-        </Canvas>
+        <Suspense fallback={null}><Scene scroll={scroll} small={small} still={still} live={live} /></Suspense>
       </div>
 
       <nav className={solidNav || menu ? "on" : ""}>

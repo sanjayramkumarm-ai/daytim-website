@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import Clock from "./Clock";
 
 type Props = { scroll: MutableRefObject<{ p: number; part: number }>; small: boolean; still: boolean };
 const around = (n: number) => Array.from({ length: n }, (_, i) => (i / n) * Math.PI * 2);
@@ -33,6 +34,11 @@ export default function TimeCore({ scroll, small, still }: Props) {
     const t = still ? 0 : clock.elapsedTime;
     const { p, part } = scroll.current;
     const r = root.current;
+    if (!still) {
+      camera.position.x = THREE.MathUtils.damp(camera.position.x, pointer.x * 0.7, 2, dt);
+      camera.position.y = THREE.MathUtils.damp(camera.position.y, pointer.y * 0.45, 2, dt);
+      camera.lookAt(0, 0, 0);
+    }
     const home = viewport.width * 0.22;
     r.position.set(small ? 0 : THREE.MathUtils.lerp(home, 1.8, p), small ? 1.25 : 0.1, 0);
     r.scale.setScalar(small ? 0.55 : Math.min(1.1, viewport.width / 10));
@@ -87,11 +93,7 @@ export default function TimeCore({ scroll, small, still }: Props) {
           <mesh key={a} position={[Math.cos(a) * 1.32, Math.sin(a * 2) * 0.3, Math.sin(a) * 1.32]}><octahedronGeometry args={[0.13]} />{silver}</mesh>
         ))}
       </group>
-      <mesh>
-        <icosahedronGeometry args={[0.32, 1]} />
-        <meshStandardMaterial color="#ffffff" emissive="#dce9ff" emissiveIntensity={1.8} flatShading />
-      </mesh>
-      {!small && <mesh><sphereGeometry args={[0.58, 48, 48]} /><meshPhysicalMaterial transmission={1} thickness={0.5} ior={1.45} roughness={0.05} /></mesh>}
+      <Clock still={still} />
       <pointLight intensity={8} color="#e8f0ff" />
       <points>
         <bufferGeometry><bufferAttribute attach="attributes-position" args={[dust, 3]} /></bufferGeometry>
