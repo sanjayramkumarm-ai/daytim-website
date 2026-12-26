@@ -34,15 +34,16 @@ export default function TimeCore({ scroll, small, still }: Props) {
     const t = still ? 0 : clock.elapsedTime;
     const { p, part } = scroll.current;
     const r = root.current;
+    const h = still ? 0 : Math.min(window.scrollY / window.innerHeight, 1);
     if (!still) {
-      camera.position.x = THREE.MathUtils.damp(camera.position.x, pointer.x * 0.7, 2, dt);
-      camera.position.y = THREE.MathUtils.damp(camera.position.y, pointer.y * 0.45, 2, dt);
+      camera.position.x = THREE.MathUtils.damp(camera.position.x, pointer.x * 0.7 + Math.sin(h * Math.PI) * 2.5, 2, dt);
+      camera.position.y = THREE.MathUtils.damp(camera.position.y, pointer.y * 0.45 + Math.sin(h * Math.PI) * 1.2, 2, dt);
       camera.lookAt(0, 0, 0);
     }
     const home = viewport.width * 0.22;
     r.position.set(small ? 0 : THREE.MathUtils.lerp(home, 1.8, p), small ? 1.25 : 0.1, 0);
     r.scale.setScalar(small ? 0.55 : Math.min(1.1, viewport.width / 10));
-    r.rotation.y = THREE.MathUtils.damp(r.rotation.y, pointer.x * 0.45 + p * Math.PI, 3, dt);
+    r.rotation.y = THREE.MathUtils.damp(r.rotation.y, pointer.x * 0.45 + h * 1.4 + p * Math.PI, 3, dt);
     r.rotation.x = THREE.MathUtils.damp(r.rotation.x, 0.1 - pointer.y * 0.2, 3, dt);
     camera.position.z = THREE.MathUtils.damp(camera.position.z, 9 - p * 2.4, 2, dt);
     spin.current.children.forEach((c, i) => {

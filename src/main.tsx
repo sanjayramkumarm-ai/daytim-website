@@ -10,3 +10,5 @@ import "./phone.css";
 import "./core.css";
 
 import "./effects";
+
+import "./cinema";

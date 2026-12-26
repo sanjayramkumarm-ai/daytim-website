@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useMotionValueEvent, useScroll } from "motion/react";
 
 const DETAILS = [
   ["Calendar", "See your month at a glance and tap any date to add something new.", ["Quick add from the calendar", "Repeating events", "Shared calendars"]],
@@ -49,15 +50,22 @@ const CSS = `
 .deck-nav{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
 .deck-nav button{padding:8px 16px;border-radius:30px;border:1px solid #ffffff30;background:none;color:#eef0f3;font:inherit;cursor:pointer}
 .deck-nav button.on{background:#eef0f3;color:#1b1e22}
-#showcase{overflow:hidden}
+#showcase{overflow:clip}
+@media(min-height:700px) and (prefers-reduced-motion:no-preference){.day-track{height:300vh}.day-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:50px}}
 `;
 
 export default function DayStory(_: { shots: string[] }) {
   const [at, setAt] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (matchMedia("(min-height:700px) and (prefers-reduced-motion:no-preference)").matches)
+      setAt(Math.min(Math.floor(p * DAY.length), DAY.length - 1));
+  });
   return (
     <>
       <style>{CSS}</style>
-      <h2>A day with DAYTIM.</h2>
+      <div className="day-track" ref={track}><div className="day-pin"><h2>A day with DAYTIM.</h2>
       <p className="day-intro">Follow an example day from the first coffee to the last tick. Choose a time or tap a card.</p>
       <div className="deck">
         {DAY.map(([time, title, text], i) => {
@@ -74,7 +82,7 @@ export default function DayStory(_: { shots: string[] }) {
       </div>
       <div className="deck-nav">
         {DAY.map(([time], i) => <button key={time} className={i === at ? "on" : ""} onClick={() => setAt(i)}>{time}</button>)}
-      </div>
+      </div></div></div>
     </>
   );
 }
