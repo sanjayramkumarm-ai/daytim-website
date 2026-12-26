@@ -12,3 +12,5 @@ import "./core.css";
 import "./effects";
 
 import "./cinema";
+
+import "./responsive.css";

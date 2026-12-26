@@ -17,7 +17,7 @@ function Studio() {
 
 export default function Scene({ live, ...core }: ComponentProps<typeof TimeCore> & { live: boolean }) {
   return (
-    <Canvas camera={{ position: [0, 0, 9], fov: 40 }} dpr={[1, core.small ? 1.3 : 1.75]} frameloop={live ? "always" : "never"}
+    <Canvas camera={{ position: [0, 0, 9], fov: 40 }} dpr={[1, core.small ? 1.15 : 1.75]} frameloop={live ? "always" : "never"}
       eventSource={document.getElementById("root")!} eventPrefix="client"
       fallback={<p style={{ padding: 100 }}>3D is not available on this device.</p>}>
       <color attach="background" args={["#f4f5f6"]} />

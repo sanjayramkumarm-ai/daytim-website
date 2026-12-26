@@ -97,7 +97,7 @@ export default function TimeCore({ scroll, small, still }: Props) {
       <Clock still={still} />
       <pointLight intensity={8} color="#e8f0ff" />
       <points>
-        <bufferGeometry><bufferAttribute attach="attributes-position" args={[dust, 3]} /></bufferGeometry>
+        <bufferGeometry drawRange={{ start: 0, count: small ? 150 : 400 }}><bufferAttribute attach="attributes-position" args={[dust, 3]} /></bufferGeometry>
         <pointsMaterial color="#8b939e" size={0.022} />
       </points>
       <mesh position={[0, -2.55, 0]} rotation={[-Math.PI / 2, 0, 0]}>

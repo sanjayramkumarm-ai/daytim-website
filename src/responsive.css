@@ -1,0 +1,31 @@
+/* phones and tablets only: desktop is untouched */
+@media (max-width: 900px) {
+  #root nav { padding: 8px 14px; gap: 8px; }
+  #root .brand { letter-spacing: .08em; }
+  #root nav > .btn { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; padding: 0 14px; font-size: .8rem; white-space: nowrap; }
+  #root .burger { display: grid; place-items: center; width: 44px; height: 44px; font-size: 0; color: inherit; cursor: pointer; }
+  #root .burger::before { content: "\2630"; font-size: 24px; }
+  #root .burger[aria-expanded="true"]::before { content: "\2715"; }
+  #root .links { display: flex; gap: 0; padding-block: 8px; visibility: hidden; opacity: 0; translate: 0 -10px; box-shadow: 0 24px 40px #3a405033; transition: opacity .25s, translate .25s, visibility .25s; }
+  #root .links.open { visibility: visible; opacity: 1; translate: 0 0; }
+  #root .links a { min-height: 48px; display: flex; align-items: center; }
+
+  #home { padding-top: 55svh; }
+  #home > p, #home > h1 { text-shadow: 0 0 14px #f4f5f6, 0 0 6px #f4f5f6; }
+  #home h1 { text-wrap: balance; }
+
+  #root .btn, #root .apk, #root .deck-nav button { min-height: 44px; }
+  #root .form input, #root .form select, #root .form textarea, #root .form .btn { min-height: 48px; font-size: 16px; }
+  #root .faq details { padding: 4px 0; }
+  #root .faq summary { padding: 12px 0; }
+  #root .chat { padding: 16px; }
+  #root .chat p { max-width: 90%; overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  #root .brand img { width: 28px; height: 28px; }
+  #root .brand { font-size: .85rem; gap: 6px; }
+  #root nav > .btn { padding: 0 10px; font-size: .72rem; }
+  #home .hs-card { font-size: 11px; padding: 8px; gap: 6px; }
+  #home .hs-card b { font-size: 12px; }
+  #home .hs-card svg { width: 18px; flex: none; }
+}
